@@ -1,0 +1,1501 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/25/2026 1:31:40 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PC_HAMZA"
+  DTS:CreatorName="PC_HAMZA\sayar"
+  DTS:DTSID="{D90CAD2B-5A9A-42E9-AE15-074BEE14524A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="01_LoadHotelDetails"
+  DTS:PackageType="5"
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{2B727706-AB21-48E9-96AD-D65D583458A9}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[HotelDetailsCSV]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{00FB35A2-9EB8-4971-A484-5E5315BB681B}"
+      DTS:ObjectName="HotelDetailsCSV">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\sayar\OneDrive\Bureau\TourismBI\Hotel_details.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="id"
+              DTS:DTSID="{1C27C199-603D-46B9-8194-CA95D01FF81A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="hotelid"
+              DTS:DTSID="{4A713148-9771-4137-984C-49901B4932BA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="hotelname"
+              DTS:DTSID="{0B82B28D-8C28-4F39-A616-CC16D2F8097A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="1000"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="address"
+              DTS:DTSID="{9276C592-EFFE-43BE-BDAF-01EB3DA401CF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="city"
+              DTS:DTSID="{7B261359-7663-4D91-B02B-293DFB51BB18}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="country"
+              DTS:DTSID="{FBDF698E-3DE9-4DA3-9B78-BBF760A7A427}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="zipcode"
+              DTS:DTSID="{4CBB8B8F-ECE2-4825-A332-EF45E0A414D4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="propertytype"
+              DTS:DTSID="{0E72A55D-FCE3-4524-A563-F41911A3181A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="starrating"
+              DTS:DTSID="{998294B3-D20C-49EC-9055-1B800D167AF6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="latitude"
+              DTS:DTSID="{9E8C9D57-2FBF-49DD-B041-8A27A29511BA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="longitude"
+              DTS:DTSID="{BF3D0382-419A-4FC0-B40F-4167AFFFA482}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Source"
+              DTS:DTSID="{1D1919A4-D884-4160-A51E-606C23851009}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="4000"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="url"
+              DTS:DTSID="{5AB298FE-DFA3-484F-9516-E9BD52584951}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="curr"
+              DTS:DTSID="{00E33388-BBAD-437C-A366-AAC0098D21E3}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{D058AE2B-B3BC-46D1-BD16-6DC19F8A5D81}"
+      DTS:ObjectName="PC_HAMZA.TourismDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=PC_HAMZA;Initial Catalog=TourismDW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-01_LoadHotelDetails-{D058AE2B-B3BC-46D1-BD16-6DC19F8A5D81}PC_HAMZA.TourismDW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\import hotel details"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{F1069677-8F78-4974-976F-1DBC3B78BD54}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="import hotel details"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\import hotel details\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="id"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[id]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[hotelid]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="hotelid"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[hotelid]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[hotelname]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="hotelname"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[hotelname]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[address]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1000"
+                      cachedName="address"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[address]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[city]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="city"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[city]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[country]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="country"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[country]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[zipcode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="zipcode"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[zipcode]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[propertytype]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="propertytype"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[propertytype]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[starrating]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="starrating"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[starrating]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[latitude]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="latitude"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[latitude]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[longitude]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="longitude"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[longitude]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[Source]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Source"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[Source]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[url]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4000"
+                      cachedName="url"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[url]" />
+                    <inputColumn
+                      refId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input].Columns[curr]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="curr"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[curr]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of id]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of id]"
+                      name="Copy of id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of hotelid]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of hotelid]"
+                      name="Copy of hotelid"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[hotelid]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of hotelname]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="500"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of hotelname]"
+                      name="Copy of hotelname"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[hotelname]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of address]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="1000"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of address]"
+                      name="Copy of address"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[address]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of city]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of city]"
+                      name="Copy of city"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[city]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of country]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of country]"
+                      name="Copy of country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[country]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of zipcode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of zipcode]"
+                      name="Copy of zipcode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[zipcode]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of propertytype]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of propertytype]"
+                      name="Copy of propertytype"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[propertytype]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of starrating]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of starrating]"
+                      name="Copy of starrating"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[starrating]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of latitude]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of latitude]"
+                      name="Copy of latitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[latitude]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of longitude]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of longitude]"
+                      name="Copy of longitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[longitude]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Source]"
+                      name="Copy of Source"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[Source]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of url]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="4000"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of url]"
+                      name="Copy of url"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[url]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of curr]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of curr]"
+                      name="Copy of curr"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[curr]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\import hotel details\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\import hotel details\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[HotelDetailsCSV]"
+                  connectionManagerRefId="Package.ConnectionManagers[HotelDetailsCSV]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[id]"
+                      length="50"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[id]"
+                      name="id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[hotelid]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hotelid]"
+                      length="50"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[hotelid]"
+                      name="hotelid"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[hotelname]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hotelname]"
+                      length="500"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[hotelname]"
+                      name="hotelname"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[address]"
+                      length="1000"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[address]"
+                      name="address"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[city]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[city]"
+                      length="200"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[city]"
+                      name="city"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[country]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[country]"
+                      length="200"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[country]"
+                      name="country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[zipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[zipcode]"
+                      length="50"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[zipcode]"
+                      name="zipcode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[propertytype]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[propertytype]"
+                      length="200"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[propertytype]"
+                      name="propertytype"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[starrating]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[starrating]"
+                      length="50"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[starrating]"
+                      name="starrating"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[latitude]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[latitude]"
+                      length="50"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[latitude]"
+                      name="latitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[longitude]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[longitude]"
+                      length="50"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[longitude]"
+                      name="longitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[Source]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Source]"
+                      length="50"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[Source]"
+                      name="Source"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[url]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[url]"
+                      length="4000"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[url]"
+                      name="url"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[curr]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[curr]"
+                      length="20"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].Columns[curr]"
+                      name="curr"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="id" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hotelid]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="hotelid" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hotelname]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="hotelname" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1000"
+                      name="address" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[city]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[country]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[zipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="zipcode" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[propertytype]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="propertytype" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[starrating]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="starrating" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[latitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="latitude" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[longitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="longitude" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Source]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Source" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[url]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4000"
+                      name="url" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[curr]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="curr" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\import hotel details\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[HotelDetails]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\import hotel details\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of id]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of id"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of id]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of hotelid]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of hotelid"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hotelid]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of hotelid]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of hotelname]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="Copy of hotelname"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hotelname]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of hotelname]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of address]"
+                      cachedDataType="wstr"
+                      cachedLength="1000"
+                      cachedName="Copy of address"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[address]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of address]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of city]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of city"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of city]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of country]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of country"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[country]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of country]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of zipcode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of zipcode"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[zipcode]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of zipcode]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of propertytype]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of propertytype"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[propertytype]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of propertytype]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of starrating]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of starrating"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[starrating]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of starrating]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of latitude]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of latitude"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[latitude]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of latitude]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of longitude]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of longitude"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[longitude]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of longitude]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Source]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of Source"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Source]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Source]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of url]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="Copy of url"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[url]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of url]" />
+                    <inputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of curr]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Copy of curr"
+                      externalMetadataColumnId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[curr]"
+                      lineageId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of curr]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id]"
+                      dataType="wstr"
+                      length="50"
+                      name="id" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hotelid]"
+                      dataType="wstr"
+                      length="50"
+                      name="hotelid" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hotelname]"
+                      dataType="wstr"
+                      length="500"
+                      name="hotelname" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[address]"
+                      dataType="wstr"
+                      length="1000"
+                      name="address" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="200"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[country]"
+                      dataType="wstr"
+                      length="200"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[zipcode]"
+                      dataType="wstr"
+                      length="50"
+                      name="zipcode" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[propertytype]"
+                      dataType="wstr"
+                      length="200"
+                      name="propertytype" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[starrating]"
+                      dataType="wstr"
+                      length="50"
+                      name="starrating" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[latitude]"
+                      dataType="wstr"
+                      length="50"
+                      name="latitude" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[longitude]"
+                      dataType="wstr"
+                      length="50"
+                      name="longitude" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Source]"
+                      dataType="wstr"
+                      length="50"
+                      name="Source" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[url]"
+                      dataType="nText"
+                      name="url" />
+                    <externalMetadataColumn
+                      refId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[curr]"
+                      dataType="wstr"
+                      length="20"
+                      name="curr" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\import hotel details\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\import hotel details\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\import hotel details\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\import hotel details\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\import hotel details.Paths[Data Conversion Output]"
+              endId="Package\import hotel details\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\import hotel details\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\import hotel details.Paths[Flat File Source Output]"
+              endId="Package\import hotel details\Data Conversion.Inputs[Data Conversion Input]"
+              name="Flat File Source Output"
+              startId="Package\import hotel details\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\import hotel details"
+          TopLeft="179.785714656723,95.7352940385523" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\import hotel details">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\import hotel details\Flat File Source"
+          TopLeft="301.92857205959,91.1470587484564" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\import hotel details\OLE DB Destination"
+          TopLeft="246.428571953153,229.411764504794" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\import hotel details\Data Conversion"
+          TopLeft="87.8571430441676,146.058823401386" />
+        <EdgeLayout
+          Id="Package\import hotel details.Paths[Flat File Source Output]"
+          TopLeft="301.92857205959,111.947058748456">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-58.8714290154226,54.9117646529291"
+              Start="0,0"
+              End="-51.3714290154226,54.9117646529291">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-25.4357145077113,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-25.4357145077113,0"
+                    Point2="-29.4357145077113,0"
+                    Point3="-29.4357145077113,4" />
+                  <mssgle:LineSegment
+                    End="-29.4357145077113,50.9117646529291" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-29.4357145077113,50.9117646529291"
+                    Point2="-29.4357145077113,54.9117646529291"
+                    Point3="-33.4357145077113,54.9117646529291" />
+                  <mssgle:LineSegment
+                    End="-51.3714290154226,54.9117646529291" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\import hotel details.Paths[Data Conversion Output]"
+          TopLeft="165.457143044168,187.658823401386">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="166.171428908986,41.7529411034085"
+              Start="0,0"
+              End="166.171428908986,34.2529411034085">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.8764705517043" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.8764705517043"
+                    Point2="0,20.8764705517043"
+                    Point3="4,20.8764705517043" />
+                  <mssgle:LineSegment
+                    End="162.171428908986,20.8764705517043" />
+                  <mssgle:CubicBezierSegment
+                    Point1="162.171428908986,20.8764705517043"
+                    Point2="166.171428908986,20.8764705517043"
+                    Point3="166.171428908986,24.8764705517043" />
+                  <mssgle:LineSegment
+                    End="166.171428908986,34.2529411034085" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\import hotel details\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

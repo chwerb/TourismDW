@@ -1,0 +1,2946 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/26/2026 4:52:34 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PC_HAMZA"
+  DTS:CreatorName="PC_HAMZA\sayar"
+  DTS:DTSID="{32724CC4-929B-4870-A8D4-A79320D64400}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="03_LoadFlightRoutes"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{F5A22190-A437-48AD-BC2D-7C763A67D5C4}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FlightRoutesCSV]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{336D6FE6-E87F-4484-811D-F7C3E563EDF6}"
+      DTS:ObjectName="FlightRoutesCSV">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\sayar\OneDrive\Bureau\TourismBI\europe_air_routes.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="id"
+              DTS:DTSID="{1FFB1483-C180-468C-8DB3-4474F2D5BA03}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="iata_from"
+              DTS:DTSID="{DDC74C86-AC3C-4CEC-8240-14BDD8232481}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="iata_to"
+              DTS:DTSID="{A0367113-E11B-4721-968D-CD3378FC241B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="price"
+              DTS:DTSID="{F393C4A9-3FB5-4F2A-8397-A6F158D7188A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="day1"
+              DTS:DTSID="{639E029E-C800-4F95-BBFA-57DCACA2A23D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="day2"
+              DTS:DTSID="{90387B94-A2B6-4474-A32D-9031226B790F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="day3"
+              DTS:DTSID="{E04AC95E-4BA9-4008-8951-1FAA7B21386D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="day4"
+              DTS:DTSID="{21EA6943-79DA-4B31-BE08-CB5D1ED1617D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="day5"
+              DTS:DTSID="{D3C42EA7-0AC1-4492-8631-29F5418F4326}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="day6"
+              DTS:DTSID="{DA80CD88-540F-4D1C-92D3-6915A6627435}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="day7"
+              DTS:DTSID="{B38638E2-85DB-474B-86D3-197EE3D4D272}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="flights_per_day"
+              DTS:DTSID="{B2C1B16E-03B4-4716-8D0A-B2A9ECF709CD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="common_duration"
+              DTS:DTSID="{36BE6E9D-C59B-4775-9C3F-789069E3EDB4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="flights_per_week"
+              DTS:DTSID="{A6A3FD1E-5DF8-4899-9494-FDEFBF043B15}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="first_flight"
+              DTS:DTSID="{0DA3CF2D-2843-4B51-AFC0-E05D066DAAA4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="last_flight"
+              DTS:DTSID="{753FB42B-2B31-4E23-BB57-F86BC57A34B1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="302"
+              DTS:TextQualified="True"
+              DTS:ObjectName="airlineroutes"
+              DTS:DTSID="{0A30374D-8994-4BF9-B5F8-6B85F7BDEE94}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="arrival_airport_country_code"
+              DTS:DTSID="{844A7158-CD43-46DD-A7EA-086EA073BC99}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="300"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="arrival_airport_name"
+              DTS:DTSID="{F3A90D96-8B08-4831-B4BB-BE1BEBE07976}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="arrival_airport_city_name"
+              DTS:DTSID="{270C1CFE-8B0F-4349-A7AA-598B82424860}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="arrival_airport_city_name_en"
+              DTS:DTSID="{F6F1AF2B-26FC-4D1C-99F1-B3464AB5237F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="arrival_airport_country"
+              DTS:DTSID="{3C496300-177D-4ED1-8F43-F689A89D9E26}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="arrival_airport_no_routes"
+              DTS:DTSID="{61F5FF2F-D7AA-47E5-B646-8F77541A0274}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="departure_city"
+              DTS:DTSID="{12EAB7FD-C25F-476F-86E0-6A3DA945712A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="departure_country"
+              DTS:DTSID="{D7FD6541-C36C-458B-8432-029253B755D5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="departure_ICAO"
+              DTS:DTSID="{D067FE91-3E2F-4F85-9431-B7FC7374D9F1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="departure_latitude"
+              DTS:DTSID="{5D362188-5D9C-4D2C-905E-C55FB0B84236}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="departure_longitude"
+              DTS:DTSID="{26CD3CE6-502D-41D7-B398-A49F8E5945C0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="departure_altitude"
+              DTS:DTSID="{759AB474-3808-4305-99C9-AAEA22BE0A28}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="arrival_ICAO"
+              DTS:DTSID="{741A3B5A-A982-4DB7-A60E-1E34DFF6B32F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="arrival_latitude"
+              DTS:DTSID="{7A7E64D4-00FB-4FCC-A4E0-50A269357657}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="arrival_longitude"
+              DTS:DTSID="{59687704-3820-4679-B283-781FDAF7102B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="arrival_altitude"
+              DTS:DTSID="{FAF2D329-0E39-456B-8FF6-23583E3453C5}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{7A5A288D-C6D4-4AA1-AD9B-95FB6152B2B7}"
+      DTS:ObjectName="PC_HAMZA.TourismDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=PC_HAMZA;Initial Catalog=TourismDW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-03_LoadFlightRoutes-{7A5A288D-C6D4-4AA1-AD9B-95FB6152B2B7}PC_HAMZA.TourismDW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Import Flight Routes"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{F5E3F569-822F-4EBB-A4EE-F5F020951D9E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Import Flight Routes"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Import Flight Routes\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="id"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[id]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[iata_from]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="iata_from"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[iata_from]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[iata_to]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="iata_to"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[iata_to]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[price]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="price"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[price]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[day1]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="day1"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day1]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[day2]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="day2"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day2]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[day3]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="day3"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day3]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[day4]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="day4"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day4]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[day5]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="day5"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day5]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[day6]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="day6"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day6]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[day7]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="day7"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day7]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[flights_per_day]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="flights_per_day"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[flights_per_day]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[common_duration]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="common_duration"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[common_duration]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[flights_per_week]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="flights_per_week"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[flights_per_week]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[first_flight]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="first_flight"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[first_flight]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[last_flight]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="last_flight"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[last_flight]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[arrival_airport_country_code]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="arrival_airport_country_code"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_country_code]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[arrival_airport_name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="300"
+                      cachedName="arrival_airport_name"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_name]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[arrival_airport_city_name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="arrival_airport_city_name"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_city_name]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[arrival_airport_city_name_en]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="arrival_airport_city_name_en"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_city_name_en]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[arrival_airport_country]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="arrival_airport_country"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_country]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[arrival_airport_no_routes]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="arrival_airport_no_routes"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_no_routes]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[departure_city]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="departure_city"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_city]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[departure_country]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="departure_country"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_country]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[departure_ICAO]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="departure_ICAO"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_ICAO]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[departure_latitude]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="departure_latitude"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_latitude]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[departure_longitude]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="departure_longitude"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_longitude]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[departure_altitude]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="departure_altitude"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_altitude]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[arrival_ICAO]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="arrival_ICAO"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_ICAO]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[arrival_latitude]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="arrival_latitude"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_latitude]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[arrival_longitude]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="arrival_longitude"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_longitude]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[arrival_altitude]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="arrival_altitude"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_altitude]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input].Columns[airlineroutes]"
+                      cachedCodepage="1252"
+                      cachedDataType="text"
+                      cachedName="airlineroutes"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[airlineroutes]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of id]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of id]"
+                      name="Copy of id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iata_from]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iata_from]"
+                      name="Copy of iata_from"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[iata_from]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iata_to]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iata_to]"
+                      name="Copy of iata_to"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[iata_to]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of price]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of price]"
+                      name="Copy of price"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[price]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day1]"
+                      name="Copy of day1"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day1]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day2]"
+                      name="Copy of day2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day2]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day3]"
+                      name="Copy of day3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day3]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day4]"
+                      name="Copy of day4"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day4]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day5]"
+                      name="Copy of day5"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day5]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day6]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day6]"
+                      name="Copy of day6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day6]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day7]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day7]"
+                      name="Copy of day7"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day7]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of flights_per_day]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of flights_per_day]"
+                      name="Copy of flights_per_day"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[flights_per_day]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of common_duration]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of common_duration]"
+                      name="Copy of common_duration"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[common_duration]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of flights_per_week]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of flights_per_week]"
+                      name="Copy of flights_per_week"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[flights_per_week]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of first_flight]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of first_flight]"
+                      name="Copy of first_flight"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[first_flight]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of last_flight]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of last_flight]"
+                      name="Copy of last_flight"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[last_flight]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_country_code]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_country_code]"
+                      name="Copy of arrival_airport_country_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_country_code]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="300"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_name]"
+                      name="Copy of arrival_airport_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_name]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_city_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_city_name]"
+                      name="Copy of arrival_airport_city_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_city_name]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_city_name_en]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_city_name_en]"
+                      name="Copy of arrival_airport_city_name_en"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_city_name_en]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_country]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_country]"
+                      name="Copy of arrival_airport_country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_country]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_no_routes]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_no_routes]"
+                      name="Copy of arrival_airport_no_routes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_no_routes]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_city]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_city]"
+                      name="Copy of departure_city"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_city]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_country]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_country]"
+                      name="Copy of departure_country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_country]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_ICAO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_ICAO]"
+                      name="Copy of departure_ICAO"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_ICAO]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_latitude]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_latitude]"
+                      name="Copy of departure_latitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_latitude]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_longitude]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_longitude]"
+                      name="Copy of departure_longitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_longitude]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_altitude]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_altitude]"
+                      name="Copy of departure_altitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_altitude]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_ICAO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_ICAO]"
+                      name="Copy of arrival_ICAO"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_ICAO]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_latitude]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_latitude]"
+                      name="Copy of arrival_latitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_latitude]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_longitude]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_longitude]"
+                      name="Copy of arrival_longitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_longitude]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_altitude]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_altitude]"
+                      name="Copy of arrival_altitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_altitude]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of airlineroutes]"
+                      dataType="nText"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of airlineroutes]"
+                      name="Copy of airlineroutes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[airlineroutes]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Import Flight Routes\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Import Flight Routes\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[FlightRoutesCSV]"
+                  connectionManagerRefId="Package.ConnectionManagers[FlightRoutesCSV]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[id]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[id]"
+                      name="id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[iata_from]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[iata_from]"
+                      length="20"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[iata_from]"
+                      name="iata_from"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[iata_to]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[iata_to]"
+                      length="20"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[iata_to]"
+                      name="iata_to"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[price]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[price]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[price]"
+                      name="price"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day1]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day1]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day1]"
+                      name="day1"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day2]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day2]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day2]"
+                      name="day2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day3]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day3]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day3]"
+                      name="day3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day4]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day4]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day4]"
+                      name="day4"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day5]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day5]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day5]"
+                      name="day5"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day6]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day6]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day6]"
+                      name="day6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day7]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day7]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[day7]"
+                      name="day7"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[flights_per_day]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[flights_per_day]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[flights_per_day]"
+                      name="flights_per_day"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[common_duration]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[common_duration]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[common_duration]"
+                      name="common_duration"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[flights_per_week]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[flights_per_week]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[flights_per_week]"
+                      name="flights_per_week"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[first_flight]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[first_flight]"
+                      length="100"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[first_flight]"
+                      name="first_flight"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[last_flight]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[last_flight]"
+                      length="100"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[last_flight]"
+                      name="last_flight"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[airlineroutes]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[airlineroutes]"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[airlineroutes]"
+                      name="airlineroutes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_country_code]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_country_code]"
+                      length="20"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_country_code]"
+                      name="arrival_airport_country_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_name]"
+                      length="300"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_name]"
+                      name="arrival_airport_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_city_name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_city_name]"
+                      length="200"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_city_name]"
+                      name="arrival_airport_city_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_city_name_en]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_city_name_en]"
+                      length="200"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_city_name_en]"
+                      name="arrival_airport_city_name_en"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_country]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_country]"
+                      length="200"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_country]"
+                      name="arrival_airport_country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_no_routes]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_no_routes]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_airport_no_routes]"
+                      name="arrival_airport_no_routes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_city]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_city]"
+                      length="200"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_city]"
+                      name="departure_city"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_country]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_country]"
+                      length="200"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_country]"
+                      name="departure_country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_ICAO]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_ICAO]"
+                      length="20"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_ICAO]"
+                      name="departure_ICAO"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_latitude]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_latitude]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_latitude]"
+                      name="departure_latitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_longitude]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_longitude]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_longitude]"
+                      name="departure_longitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_altitude]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_altitude]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[departure_altitude]"
+                      name="departure_altitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_ICAO]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_ICAO]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_ICAO]"
+                      name="arrival_ICAO"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_latitude]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_latitude]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_latitude]"
+                      name="arrival_latitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_longitude]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_longitude]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_longitude]"
+                      name="arrival_longitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_altitude]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_altitude]"
+                      length="50"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].Columns[arrival_altitude]"
+                      name="arrival_altitude"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="id" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[iata_from]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="iata_from" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[iata_to]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="iata_to" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[price]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="price" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="day1" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="day2" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="day3" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="day4" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day5]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="day5" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day6]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="day6" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[day7]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="day7" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[flights_per_day]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="flights_per_day" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[common_duration]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="common_duration" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[flights_per_week]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="flights_per_week" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[first_flight]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="first_flight" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[last_flight]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="last_flight" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[airlineroutes]"
+                      codePage="1252"
+                      dataType="text"
+                      name="airlineroutes" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_country_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="arrival_airport_country_code" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="300"
+                      name="arrival_airport_name" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_city_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="arrival_airport_city_name" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_city_name_en]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="arrival_airport_city_name_en" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_country]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="arrival_airport_country" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_airport_no_routes]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="arrival_airport_no_routes" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_city]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="departure_city" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_country]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="departure_country" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_ICAO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="departure_ICAO" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_latitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="departure_latitude" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_longitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="departure_longitude" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[departure_altitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="departure_altitude" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_ICAO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="arrival_ICAO" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_latitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="arrival_latitude" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_longitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="arrival_longitude" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[arrival_altitude]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="arrival_altitude" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Import Flight Routes\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[FlightRoutes]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Import Flight Routes\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of id]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of id"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of id]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of iata_from]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Copy of iata_from"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[iata_from]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iata_from]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of iata_to]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Copy of iata_to"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[iata_to]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iata_to]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of price]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of price"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[price]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of price]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of day1]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of day1"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day1]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day1]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of day2]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of day2"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day2]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day2]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of day3]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of day3"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day3]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day3]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of day5]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of day5"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day5]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day5]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of day4]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of day4"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day4]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day4]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of day6]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of day6"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day6]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day6]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of day7]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of day7"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day7]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of day7]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of flights_per_day]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of flights_per_day"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[flights_per_day]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of flights_per_day]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of common_duration]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of common_duration"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[common_duration]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of common_duration]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of flights_per_week]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of flights_per_week"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[flights_per_week]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of flights_per_week]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of first_flight]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of first_flight"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[first_flight]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of first_flight]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of last_flight]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of last_flight"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_flight]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of last_flight]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of airlineroutes]"
+                      cachedDataType="nText"
+                      cachedName="Copy of airlineroutes"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[airlineroutes]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of airlineroutes]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of arrival_airport_country_code]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Copy of arrival_airport_country_code"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_country_code]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_country_code]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of arrival_airport_name]"
+                      cachedDataType="wstr"
+                      cachedLength="300"
+                      cachedName="Copy of arrival_airport_name"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_name]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_name]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of arrival_airport_city_name]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of arrival_airport_city_name"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_city_name]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_city_name]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of arrival_airport_city_name_en]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of arrival_airport_city_name_en"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_city_name_en]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_city_name_en]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of arrival_airport_country]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of arrival_airport_country"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_country]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_country]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of arrival_airport_no_routes]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of arrival_airport_no_routes"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_no_routes]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_airport_no_routes]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of departure_city]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of departure_city"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_city]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_city]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of departure_country]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of departure_country"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_country]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_country]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of departure_ICAO]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Copy of departure_ICAO"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_ICAO]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_ICAO]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of departure_latitude]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of departure_latitude"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_latitude]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_latitude]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of departure_longitude]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of departure_longitude"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_longitude]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_longitude]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of departure_altitude]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of departure_altitude"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_altitude]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of departure_altitude]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of arrival_ICAO]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of arrival_ICAO"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_ICAO]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_ICAO]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of arrival_latitude]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of arrival_latitude"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_latitude]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_latitude]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of arrival_longitude]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of arrival_longitude"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_longitude]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_longitude]" />
+                    <inputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of arrival_altitude]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of arrival_altitude"
+                      externalMetadataColumnId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_altitude]"
+                      lineageId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of arrival_altitude]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id]"
+                      dataType="wstr"
+                      length="50"
+                      name="id" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[iata_from]"
+                      dataType="wstr"
+                      length="20"
+                      name="iata_from" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[iata_to]"
+                      dataType="wstr"
+                      length="20"
+                      name="iata_to" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[price]"
+                      dataType="wstr"
+                      length="50"
+                      name="price" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day1]"
+                      dataType="wstr"
+                      length="50"
+                      name="day1" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day2]"
+                      dataType="wstr"
+                      length="50"
+                      name="day2" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day3]"
+                      dataType="wstr"
+                      length="50"
+                      name="day3" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day4]"
+                      dataType="wstr"
+                      length="50"
+                      name="day4" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day5]"
+                      dataType="wstr"
+                      length="50"
+                      name="day5" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day6]"
+                      dataType="wstr"
+                      length="50"
+                      name="day6" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[day7]"
+                      dataType="wstr"
+                      length="50"
+                      name="day7" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[flights_per_day]"
+                      dataType="wstr"
+                      length="50"
+                      name="flights_per_day" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[common_duration]"
+                      dataType="wstr"
+                      length="50"
+                      name="common_duration" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[flights_per_week]"
+                      dataType="wstr"
+                      length="50"
+                      name="flights_per_week" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[first_flight]"
+                      dataType="wstr"
+                      length="100"
+                      name="first_flight" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_flight]"
+                      dataType="wstr"
+                      length="100"
+                      name="last_flight" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[airlineroutes]"
+                      dataType="nText"
+                      name="airlineroutes" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_country_code]"
+                      dataType="wstr"
+                      length="20"
+                      name="arrival_airport_country_code" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_name]"
+                      dataType="wstr"
+                      length="300"
+                      name="arrival_airport_name" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_city_name]"
+                      dataType="wstr"
+                      length="200"
+                      name="arrival_airport_city_name" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_city_name_en]"
+                      dataType="wstr"
+                      length="200"
+                      name="arrival_airport_city_name_en" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_country]"
+                      dataType="wstr"
+                      length="200"
+                      name="arrival_airport_country" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_airport_no_routes]"
+                      dataType="wstr"
+                      length="50"
+                      name="arrival_airport_no_routes" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_city]"
+                      dataType="wstr"
+                      length="200"
+                      name="departure_city" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_country]"
+                      dataType="wstr"
+                      length="200"
+                      name="departure_country" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_ICAO]"
+                      dataType="wstr"
+                      length="20"
+                      name="departure_ICAO" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_latitude]"
+                      dataType="wstr"
+                      length="50"
+                      name="departure_latitude" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_longitude]"
+                      dataType="wstr"
+                      length="50"
+                      name="departure_longitude" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[departure_altitude]"
+                      dataType="wstr"
+                      length="50"
+                      name="departure_altitude" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_ICAO]"
+                      dataType="wstr"
+                      length="20"
+                      name="arrival_ICAO" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_latitude]"
+                      dataType="wstr"
+                      length="50"
+                      name="arrival_latitude" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_longitude]"
+                      dataType="wstr"
+                      length="50"
+                      name="arrival_longitude" />
+                    <externalMetadataColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[arrival_altitude]"
+                      dataType="wstr"
+                      length="50"
+                      name="arrival_altitude" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Import Flight Routes\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import Flight Routes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import Flight Routes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import Flight Routes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Import Flight Routes.Paths[Data Conversion Output]"
+              endId="Package\Import Flight Routes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Import Flight Routes\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Import Flight Routes.Paths[Flat File Source Output]"
+              endId="Package\Import Flight Routes\Data Conversion.Inputs[Data Conversion Input]"
+              name="Flat File Source Output"
+              startId="Package\Import Flight Routes\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="175.2,41.6"
+          Id="Package\Import Flight Routes"
+          TopLeft="227.857143342191,61.1764705346118" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Import Flight Routes">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Import Flight Routes\Data Conversion"
+          TopLeft="186.428571825429,144.52941163802" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Import Flight Routes\OLE DB Destination"
+          TopLeft="375.000000798277,228.647058623111" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\Import Flight Routes\Flat File Source"
+          TopLeft="190.714286120266,48.9411764276894" />
+        <EdgeLayout
+          Id="Package\Import Flight Routes.Paths[Flat File Source Output]"
+          TopLeft="264.971428972847,90.5411764276894">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.9882352103309"
+              Start="0,0"
+              End="0,46.4882352103309">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.4882352103309" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Import Flight Routes.Paths[Data Conversion Output]"
+          TopLeft="264.028571825429,186.12941163802">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="196.171428972849,42.5176469850907"
+              Start="0,0"
+              End="196.171428972849,35.0176469850907">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.2588234925453" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.2588234925453"
+                    Point2="0,21.2588234925453"
+                    Point3="4,21.2588234925453" />
+                  <mssgle:LineSegment
+                    End="192.171428972849,21.2588234925453" />
+                  <mssgle:CubicBezierSegment
+                    Point1="192.171428972849,21.2588234925453"
+                    Point2="196.171428972849,21.2588234925453"
+                    Point3="196.171428972849,25.2588234925453" />
+                  <mssgle:LineSegment
+                    End="196.171428972849,35.0176469850907" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Import Flight Routes\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

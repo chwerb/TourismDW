@@ -1,0 +1,566 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/26/2026 10:33:18 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PC_HAMZA"
+  DTS:CreatorName="PC_HAMZA\sayar"
+  DTS:DTSID="{F13871A7-F162-4CCF-8F02-73B53195E90F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="loadrouteairline"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{D42FE653-B507-4623-B7A4-97DAD7B50A24}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{891ED535-2CFE-4F99-892C-15339006469B}"
+      DTS:ObjectName="PC_HAMZA.TourismDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=PC_HAMZA;Initial Catalog=TourismDW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-loadrouteairline-{891ED535-2CFE-4F99-892C-15339006469B}PC_HAMZA.TourismDW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[routesairline]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{73926B6E-BB90-486E-A38B-D5261930E5E7}"
+      DTS:ObjectName="routesairline">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\sayar\OneDrive\Bureau\TourismBI\RouteAirlines.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RouteSourceID"
+              DTS:DTSID="{DA24B917-0139-40C0-A35D-811EF6CF231F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AirlineID"
+              DTS:DTSID="{14A9C8DD-D9D4-462E-866E-185A58C8DC0E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AirlineCode"
+              DTS:DTSID="{E3B75A55-AE97-485B-8B01-707F6B34D71D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AirlineName"
+              DTS:DTSID="{EED57F8E-EA61-4ACF-B85C-EF214A6E2DC8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="IsLowCost"
+              DTS:DTSID="{29A9C934-65FA-4170-A3B4-3D86E9BBC6A7}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Import Route Airlines"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{C3BE90DE-1226-4B04-84F4-74F9AF16B6AC}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Import Route Airlines"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Import Route Airlines\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Import Route Airlines\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[routesairline]"
+                  connectionManagerRefId="Package.ConnectionManagers[routesairline]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[RouteSourceID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[RouteSourceID]"
+                      length="50"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[RouteSourceID]"
+                      name="RouteSourceID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[AirlineID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AirlineID]"
+                      length="50"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[AirlineID]"
+                      name="AirlineID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[AirlineCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AirlineCode]"
+                      length="50"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[AirlineCode]"
+                      name="AirlineCode"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[AirlineName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AirlineName]"
+                      length="50"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[AirlineName]"
+                      name="AirlineName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[IsLowCost]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[IsLowCost]"
+                      length="50"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[IsLowCost]"
+                      name="IsLowCost"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[RouteSourceID]"
+                      dataType="wstr"
+                      length="50"
+                      name="RouteSourceID" />
+                    <externalMetadataColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AirlineID]"
+                      dataType="wstr"
+                      length="50"
+                      name="AirlineID" />
+                    <externalMetadataColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AirlineCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="AirlineCode" />
+                    <externalMetadataColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AirlineName]"
+                      dataType="wstr"
+                      length="50"
+                      name="AirlineName" />
+                    <externalMetadataColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[IsLowCost]"
+                      dataType="wstr"
+                      length="50"
+                      name="IsLowCost" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Import Route Airlines\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[RouteAirlines]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Import Route Airlines\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RouteSourceID]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="RouteSourceID"
+                      externalMetadataColumnId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RouteSourceID]"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[RouteSourceID]" />
+                    <inputColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AirlineID]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="AirlineID"
+                      externalMetadataColumnId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineID]"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[AirlineID]" />
+                    <inputColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AirlineCode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="AirlineCode"
+                      externalMetadataColumnId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineCode]"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[AirlineCode]" />
+                    <inputColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AirlineName]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="AirlineName"
+                      externalMetadataColumnId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineName]"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[AirlineName]" />
+                    <inputColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IsLowCost]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="IsLowCost"
+                      externalMetadataColumnId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsLowCost]"
+                      lineageId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output].Columns[IsLowCost]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RouteSourceID]"
+                      dataType="wstr"
+                      length="50"
+                      name="RouteSourceID" />
+                    <externalMetadataColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineID]"
+                      dataType="wstr"
+                      length="50"
+                      name="AirlineID" />
+                    <externalMetadataColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineCode]"
+                      dataType="wstr"
+                      length="10"
+                      name="AirlineCode" />
+                    <externalMetadataColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineName]"
+                      dataType="wstr"
+                      length="200"
+                      name="AirlineName" />
+                    <externalMetadataColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsLowCost]"
+                      dataType="wstr"
+                      length="10"
+                      name="IsLowCost" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Import Route Airlines\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import Route Airlines\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import Route Airlines\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import Route Airlines\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Import Route Airlines.Paths[Flat File Source Output]"
+              endId="Package\Import Route Airlines\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Import Route Airlines\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="178.4,41.6"
+          Id="Package\Import Route Airlines"
+          TopLeft="321.428572112809,114.705882252397" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Import Route Airlines">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\Import Route Airlines\Flat File Source"
+          TopLeft="285.00000060669,92.5294116836002" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Import Route Airlines\OLE DB Destination"
+          TopLeft="315.714286386359,230.176470386477" />
+        <EdgeLayout
+          Id="Package\Import Route Airlines.Paths[Flat File Source Output]"
+          TopLeft="360.20000060669,134.1294116836">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="40.7142857796683,96.0470587028764"
+              Start="0,0"
+              End="40.7142857796683,88.5470587028764">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.0235293514382" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,44.0235293514382"
+                    Point2="0,48.0235293514382"
+                    Point3="4,48.0235293514382" />
+                  <mssgle:LineSegment
+                    End="36.7142857796683,48.0235293514382" />
+                  <mssgle:CubicBezierSegment
+                    Point1="36.7142857796683,48.0235293514382"
+                    Point2="40.7142857796683,48.0235293514382"
+                    Point3="40.7142857796683,52.0235293514382" />
+                  <mssgle:LineSegment
+                    End="40.7142857796683,88.5470587028764" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Import Route Airlines\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,2597 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/26/2026 10:57:44 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PC_HAMZA"
+  DTS:CreatorName="PC_HAMZA\sayar"
+  DTS:DTSID="{49BB412C-89FD-4683-B0BB-3AB17AF60223}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="06_LoadFacts"
+  DTS:PackageType="5"
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{0797CB3A-1DFE-4A12-9F0B-A379077AD4EE}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1B066470-E466-4FD6-A53E-ED38151B4082}"
+      DTS:ObjectName="PC_HAMZA.TourismDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=PC_HAMZA;Initial Catalog=TourismDW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-06_LoadFacts-{1B066470-E466-4FD6-A53E-ED38151B4082}PC_HAMZA.TourismDW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load BridgeRouteAirline"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{D0602CA2-643B-4390-AD36-B34B25C2DA5C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load BridgeRouteAirline"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load BridgeRouteAirline\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dw].[BridgeRouteAirline]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load BridgeRouteAirline\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load BridgeRouteAirline\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RouteKey]"
+                      cachedDataType="i4"
+                      cachedName="RouteKey"
+                      externalMetadataColumnId="Package\Load BridgeRouteAirline\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RouteKey]"
+                      lineageId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output].Columns[RouteKey]" />
+                    <inputColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AirlineKey]"
+                      cachedDataType="i4"
+                      cachedName="AirlineKey"
+                      externalMetadataColumnId="Package\Load BridgeRouteAirline\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineKey]"
+                      lineageId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output].Columns[AirlineKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RouteKey]"
+                      dataType="i4"
+                      name="RouteKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirlineKey]"
+                      dataType="i4"
+                      name="AirlineKey" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load BridgeRouteAirline\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load BridgeRouteAirline\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load BridgeRouteAirline\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load BridgeRouteAirline\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load BridgeRouteAirline\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT
+    f.RouteKey,
+    a.AirlineKey
+
+FROM staging.RouteAirlines r
+
+JOIN dw.FactFlightRoute f
+    ON f.RouteSourceID =
+       TRY_CONVERT(BIGINT, r.RouteSourceID)
+
+JOIN dw.DimAirline a
+    ON a.AirlineID =
+       TRY_CONVERT(INT, r.AirlineID);</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load BridgeRouteAirline\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output].Columns[RouteKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RouteKey]"
+                      lineageId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output].Columns[RouteKey]"
+                      name="RouteKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output].Columns[AirlineKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AirlineKey]"
+                      lineageId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output].Columns[AirlineKey]"
+                      name="AirlineKey"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RouteKey]"
+                      dataType="i4"
+                      name="RouteKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AirlineKey]"
+                      dataType="i4"
+                      name="AirlineKey" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RouteKey]"
+                      dataType="i4"
+                      lineageId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RouteKey]"
+                      name="RouteKey" />
+                    <outputColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AirlineKey]"
+                      dataType="i4"
+                      lineageId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AirlineKey]"
+                      name="AirlineKey" />
+                    <outputColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load BridgeRouteAirline.Paths[OLE DB Source Output]"
+              endId="Package\Load BridgeRouteAirline\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load BridgeRouteAirline\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load FactFlightRoute"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{12D48638-B007-4AEA-8C79-A76FE26BBE32}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load FactFlightRoute"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load FactFlightRoute\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dw].[FactFlightRoute]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactFlightRoute\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RouteSourceID]"
+                      cachedDataType="i8"
+                      cachedName="RouteSourceID"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RouteSourceID]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[RouteSourceID]" />
+                    <inputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DepartureKey]"
+                      cachedDataType="i4"
+                      cachedName="DepartureKey"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DepartureKey]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[DepartureKey]" />
+                    <inputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ArrivalKey]"
+                      cachedDataType="i4"
+                      cachedName="ArrivalKey"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ArrivalKey]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[ArrivalKey]" />
+                    <inputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AirportFrom]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="AirportFrom"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirportFrom]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[AirportFrom]" />
+                    <inputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AirportTo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="AirportTo"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirportTo]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[AirportTo]" />
+                    <inputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Price]"
+                      cachedDataType="numeric"
+                      cachedName="Price"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Price]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[Price]" />
+                    <inputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Duration]"
+                      cachedDataType="i4"
+                      cachedName="Duration"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Duration]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[Duration]" />
+                    <inputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FlightsPerWeek]"
+                      cachedDataType="i4"
+                      cachedName="FlightsPerWeek"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FlightsPerWeek]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[FlightsPerWeek]" />
+                    <inputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FirstFlight]"
+                      cachedDataType="dbDate"
+                      cachedName="FirstFlight"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FirstFlight]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[FirstFlight]" />
+                    <inputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LastFlight]"
+                      cachedDataType="dbDate"
+                      cachedName="LastFlight"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastFlight]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastFlight]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RouteKey]"
+                      dataType="i4"
+                      name="RouteKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RouteSourceID]"
+                      dataType="i8"
+                      name="RouteSourceID" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DepartureKey]"
+                      dataType="i4"
+                      name="DepartureKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ArrivalKey]"
+                      dataType="i4"
+                      name="ArrivalKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirportFrom]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="AirportFrom" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AirportTo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="AirportTo" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Price]"
+                      dataType="numeric"
+                      name="Price"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Duration]"
+                      dataType="i4"
+                      name="Duration" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FlightsPerWeek]"
+                      dataType="i4"
+                      name="FlightsPerWeek" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FirstFlight]"
+                      dataType="dbDate"
+                      name="FirstFlight" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LastFlight]"
+                      dataType="dbDate"
+                      name="LastFlight" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactFlightRoute\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactFlightRoute\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH UniqueDestinations AS (
+    SELECT
+        TRIM(City) COLLATE Latin1_General_100_CI_AI AS City,
+        TRIM(Country) COLLATE Latin1_General_100_CI_AI AS Country,
+        MIN(DestinationKey) AS DestinationKey
+    FROM dw.DimDestination
+    GROUP BY
+        TRIM(City) COLLATE Latin1_General_100_CI_AI,
+        TRIM(Country) COLLATE Latin1_General_100_CI_AI
+    HAVING COUNT(*) = 1
+),
+CleanFlights AS (
+    SELECT
+        TRY_CONVERT(BIGINT, id) AS RouteSourceID,
+
+        UPPER(TRIM(iata_from)) AS AirportFrom,
+        UPPER(TRIM(iata_to)) AS AirportTo,
+
+        TRIM(departure_city) AS DepartureCity,
+        TRIM(departure_country) AS DepartureCountry,
+
+        TRIM(arrival_airport_city_name_en) AS ArrivalCity,
+        TRIM(arrival_airport_country) AS ArrivalCountry,
+
+        TRY_CONVERT(DECIMAL(18,2), price) AS Price,
+
+        TRY_CONVERT(INT, common_duration) AS Duration,
+
+        TRY_CONVERT(INT, flights_per_week) AS FlightsPerWeek,
+
+        TRY_CONVERT(DATE, NULLIF(TRIM(first_flight), '0'), 101)
+            AS FirstFlight,
+
+        TRY_CONVERT(DATE, NULLIF(TRIM(last_flight), '0'), 101)
+            AS LastFlight
+
+    FROM staging.FlightRoutes
+)
+SELECT
+    f.RouteSourceID,
+
+    dep.DestinationKey AS DepartureKey,
+    arr.DestinationKey AS ArrivalKey,
+
+    CAST(f.AirportFrom AS VARCHAR(3)) AS AirportFrom,
+    CAST(f.AirportTo AS VARCHAR(3)) AS AirportTo,
+
+    f.Price,
+    f.Duration,
+    f.FlightsPerWeek,
+    f.FirstFlight,
+    f.LastFlight
+
+FROM CleanFlights f
+
+JOIN UniqueDestinations dep
+    ON f.DepartureCity COLLATE Latin1_General_100_CI_AI = dep.City
+    AND f.DepartureCountry COLLATE Latin1_General_100_CI_AI = dep.Country
+
+JOIN UniqueDestinations arr
+    ON f.ArrivalCity COLLATE Latin1_General_100_CI_AI = arr.City
+    AND f.ArrivalCountry COLLATE Latin1_General_100_CI_AI = arr.Country
+
+WHERE f.RouteSourceID IS NOT NULL
+    AND f.Price &gt; 0
+    AND f.Duration &gt; 0
+    AND f.FlightsPerWeek &gt; 0
+    AND LEN(f.AirportFrom) = 3
+    AND LEN(f.AirportTo) = 3;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactFlightRoute\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[RouteSourceID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RouteSourceID]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[RouteSourceID]"
+                      name="RouteSourceID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[DepartureKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DepartureKey]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[DepartureKey]"
+                      name="DepartureKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[ArrivalKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ArrivalKey]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[ArrivalKey]"
+                      name="ArrivalKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[AirportFrom]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AirportFrom]"
+                      length="3"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[AirportFrom]"
+                      name="AirportFrom"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[AirportTo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AirportTo]"
+                      length="3"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[AirportTo]"
+                      name="AirportTo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[Price]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Price]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[Price]"
+                      name="Price"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[Duration]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Duration]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[Duration]"
+                      name="Duration"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[FlightsPerWeek]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FlightsPerWeek]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[FlightsPerWeek]"
+                      name="FlightsPerWeek"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[FirstFlight]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FirstFlight]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[FirstFlight]"
+                      name="FirstFlight"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastFlight]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastFlight]"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].Columns[LastFlight]"
+                      name="LastFlight"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RouteSourceID]"
+                      dataType="i8"
+                      name="RouteSourceID" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DepartureKey]"
+                      dataType="i4"
+                      name="DepartureKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ArrivalKey]"
+                      dataType="i4"
+                      name="ArrivalKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AirportFrom]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="AirportFrom" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AirportTo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="AirportTo" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Price]"
+                      dataType="numeric"
+                      name="Price"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Duration]"
+                      dataType="i4"
+                      name="Duration" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FlightsPerWeek]"
+                      dataType="i4"
+                      name="FlightsPerWeek" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FirstFlight]"
+                      dataType="dbDate"
+                      name="FirstFlight" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LastFlight]"
+                      dataType="dbDate"
+                      name="LastFlight" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RouteSourceID]"
+                      dataType="i8"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RouteSourceID]"
+                      name="RouteSourceID" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DepartureKey]"
+                      dataType="i4"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DepartureKey]"
+                      name="DepartureKey" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ArrivalKey]"
+                      dataType="i4"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ArrivalKey]"
+                      name="ArrivalKey" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AirportFrom]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AirportFrom]"
+                      name="AirportFrom" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AirportTo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AirportTo]"
+                      name="AirportTo" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Price]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Price]"
+                      name="Price"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Duration]"
+                      dataType="i4"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Duration]"
+                      name="Duration" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FlightsPerWeek]"
+                      dataType="i4"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FlightsPerWeek]"
+                      name="FlightsPerWeek" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FirstFlight]"
+                      dataType="dbDate"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FirstFlight]"
+                      name="FirstFlight" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastFlight]"
+                      dataType="dbDate"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LastFlight]"
+                      name="LastFlight" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load FactFlightRoute.Paths[OLE DB Source Output]"
+              endId="Package\Load FactFlightRoute\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load FactFlightRoute\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load FactHotelPrice"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{6B5F66D9-78BF-4023-8614-6E43C40C354E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load FactHotelPrice"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load FactHotelPrice\Conditional Split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load FactHotelPrice\Conditional Split.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\Conditional Split.Inputs[Conditional Split Input].Columns[CurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="CurrencyCode"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[CurrencyCode]" />
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\Conditional Split.Inputs[Conditional Split Input].Columns[MinPrice]"
+                      cachedDataType="numeric"
+                      cachedName="MinPrice"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[MinPrice]" />
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\Conditional Split.Inputs[Conditional Split Input].Columns[MaxPrice]"
+                      cachedDataType="numeric"
+                      cachedName="MaxPrice"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[MaxPrice]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactHotelPrice\Conditional Split.Outputs[ValidPrices]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="ValidPrices"
+                  synchronousInputId="Package\Load FactHotelPrice\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[CurrencyCode]} == "EUR" &amp;&amp; #{Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[MinPrice]} &gt; 0 &amp;&amp; #{Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[MaxPrice]} &gt;= #{Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[MinPrice]}</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">CurrencyCode == "EUR" &amp;&amp; MinPrice &gt; 0 &amp;&amp; MaxPrice &gt;= MinPrice</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactHotelPrice\Conditional Split.Outputs[RejectedPrices]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="RejectedPrices"
+                  synchronousInputId="Package\Load FactHotelPrice\Conditional Split.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactHotelPrice\Conditional Split.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load FactHotelPrice\Conditional Split.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactHotelPrice\Lookup Currency"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Currency"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CAST(UPPER(TRIM(CurrencyCode))
+        AS NVARCHAR(20)) AS CurrencyCode,
+    MIN(CurrencyKey) AS CurrencyKey
+FROM dw.DimCurrency
+GROUP BY
+    CAST(UPPER(TRIM(CurrencyCode))
+        AS NVARCHAR(20))
+HAVING COUNT(*) = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    CAST(UPPER(TRIM(CurrencyCode))
+        AS NVARCHAR(20)) AS CurrencyCode,
+    MIN(CurrencyKey) AS CurrencyKey
+FROM dw.DimCurrency
+GROUP BY
+    CAST(UPPER(TRIM(CurrencyCode))
+        AS NVARCHAR(20))
+HAVING COUNT(*) = 1;) [refTable]
+where [refTable].[CurrencyCode] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="CurrencyCode" dataType="DT_WSTR" length="20" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CurrencyKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[CurrencyCode]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactHotelPrice\Lookup Currency.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactHotelPrice\Lookup Currency.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\Lookup Currency.Inputs[Lookup Input].Columns[CurrencyCode]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="CurrencyCode"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[CurrencyCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CurrencyCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactHotelPrice\Lookup Currency.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactHotelPrice\Lookup Currency.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\Lookup Currency.Outputs[Lookup Match Output].Columns[CurrencyKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load FactHotelPrice\Lookup Currency.Outputs[Lookup Match Output].Columns[CurrencyKey]"
+                      name="CurrencyKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CurrencyKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactHotelPrice\Lookup Currency.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactHotelPrice\Lookup Currency.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactHotelPrice\Lookup Currency.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactHotelPrice\Lookup Currency.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\Lookup Currency.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\Lookup Currency.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\Lookup Currency.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\Lookup Currency.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactHotelPrice\lookup destination"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="lookup destination"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    CAST(TRIM(City) AS NVARCHAR(200))
+        COLLATE Latin1_General_100_CI_AI AS City,
+
+    CAST(TRIM(Country) AS NVARCHAR(200))
+        COLLATE Latin1_General_100_CI_AI AS Country,
+
+    MIN(DestinationKey) AS DestinationKey
+
+FROM dw.DimDestination
+
+GROUP BY
+    CAST(TRIM(City) AS NVARCHAR(200))
+        COLLATE Latin1_General_100_CI_AI,
+
+    CAST(TRIM(Country) AS NVARCHAR(200))
+        COLLATE Latin1_General_100_CI_AI
+
+HAVING COUNT(*) = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    CAST(TRIM(City) AS NVARCHAR(200))
+        COLLATE Latin1_General_100_CI_AI AS City,
+
+    CAST(TRIM(Country) AS NVARCHAR(200))
+        COLLATE Latin1_General_100_CI_AI AS Country,
+
+    MIN(DestinationKey) AS DestinationKey
+
+FROM dw.DimDestination
+
+GROUP BY
+    CAST(TRIM(City) AS NVARCHAR(200))
+        COLLATE Latin1_General_100_CI_AI,
+
+    CAST(TRIM(Country) AS NVARCHAR(200))
+        COLLATE Latin1_General_100_CI_AI
+
+HAVING COUNT(*) = 1;) [refTable]
+where [refTable].[City] = ? and [refTable].[Country] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="City" dataType="DT_WSTR" length="200" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Country" dataType="DT_WSTR" length="200" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DestinationKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[City]};#{Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[Country]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactHotelPrice\lookup destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactHotelPrice\lookup destination.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\lookup destination.Inputs[Lookup Input].Columns[City]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="City"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[City]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">City</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\lookup destination.Inputs[Lookup Input].Columns[Country]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Country"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[Country]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">Country</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactHotelPrice\lookup destination.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactHotelPrice\lookup destination.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\lookup destination.Outputs[Lookup Match Output].Columns[DestinationKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load FactHotelPrice\lookup destination.Outputs[Lookup Match Output].Columns[DestinationKey]"
+                      name="DestinationKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DestinationKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactHotelPrice\lookup destination.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactHotelPrice\lookup destination.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactHotelPrice\lookup destination.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactHotelPrice\lookup destination.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\lookup destination.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\lookup destination.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\lookup destination.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\lookup destination.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactHotelPrice\lookup hotel"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="lookup hotel"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    HotelCode,
+    MIN(HotelKey) AS HotelKey
+FROM dw.DimHotel
+WHERE HotelCode IS NOT NULL
+GROUP BY HotelCode
+HAVING COUNT(*) = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT
+    HotelCode,
+    MIN(HotelKey) AS HotelKey
+FROM dw.DimHotel
+WHERE HotelCode IS NOT NULL
+GROUP BY HotelCode
+HAVING COUNT(*) = 1;) [refTable]
+where [refTable].[HotelCode] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="HotelCode" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="HotelKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[HotelCode]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactHotelPrice\lookup hotel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactHotelPrice\lookup hotel.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\lookup hotel.Inputs[Lookup Input].Columns[HotelCode]"
+                      cachedDataType="i8"
+                      cachedName="HotelCode"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[HotelCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">HotelCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactHotelPrice\lookup hotel.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load FactHotelPrice\lookup hotel.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\lookup hotel.Outputs[Lookup Match Output].Columns[HotelKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load FactHotelPrice\lookup hotel.Outputs[Lookup Match Output].Columns[HotelKey]"
+                      name="HotelKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">HotelKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactHotelPrice\lookup hotel.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load FactHotelPrice\lookup hotel.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load FactHotelPrice\lookup hotel.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load FactHotelPrice\lookup hotel.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\lookup hotel.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\lookup hotel.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\lookup hotel.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\lookup hotel.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactHotelPrice\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dw].[FactHotelPrice]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactHotelPrice\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MinPrice]"
+                      cachedDataType="numeric"
+                      cachedName="MinPrice"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MinPrice]"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[MinPrice]" />
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MaxPrice]"
+                      cachedDataType="numeric"
+                      cachedName="MaxPrice"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MaxPrice]"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[MaxPrice]" />
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HotelKey]"
+                      cachedDataType="i4"
+                      cachedName="HotelKey"
+                      externalMetadataColumnId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HotelKey]"
+                      lineageId="Package\Load FactHotelPrice\lookup hotel.Outputs[Lookup Match Output].Columns[HotelKey]" />
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DestinationKey]"
+                      cachedDataType="i4"
+                      cachedName="DestinationKey"
+                      externalMetadataColumnId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DestinationKey]"
+                      lineageId="Package\Load FactHotelPrice\lookup destination.Outputs[Lookup Match Output].Columns[DestinationKey]" />
+                    <inputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CurrencyKey]"
+                      cachedDataType="i4"
+                      cachedName="CurrencyKey"
+                      externalMetadataColumnId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CurrencyKey]"
+                      lineageId="Package\Load FactHotelPrice\Lookup Currency.Outputs[Lookup Match Output].Columns[CurrencyKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PriceKey]"
+                      dataType="i4"
+                      name="PriceKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HotelKey]"
+                      dataType="i4"
+                      name="HotelKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DestinationKey]"
+                      dataType="i4"
+                      name="DestinationKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CurrencyKey]"
+                      dataType="i4"
+                      name="CurrencyKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MinPrice]"
+                      dataType="numeric"
+                      name="MinPrice"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MaxPrice]"
+                      dataType="numeric"
+                      name="MaxPrice"
+                      precision="12"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load FactHotelPrice\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load FactHotelPrice\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH UniqueHotels AS (
+    SELECT TRY_CONVERT(BIGINT, hotelid) AS HotelCode
+    FROM staging.HotelDetails
+    GROUP BY TRY_CONVERT(BIGINT, hotelid)
+    HAVING COUNT(*) = 1
+),
+ValidPrices AS (
+    SELECT
+        TRY_CONVERT(BIGINT, hotelcode) AS HotelCode,
+        TRY_CONVERT(DECIMAL(18,2), [min]) AS MinPrice,
+        TRY_CONVERT(DECIMAL(18,2), [max]) AS MaxPrice
+    FROM staging.HotelPrices
+)
+SELECT
+    u.HotelCode,
+    CAST(TRIM(h.city) AS NVARCHAR(200)) AS City,
+    CAST(TRIM(h.country) AS NVARCHAR(200)) AS Country,
+    CAST(UPPER(TRIM(COALESCE(h.curr, '')))
+        AS NVARCHAR(20)) AS CurrencyCode,
+    MIN(p.MinPrice) AS MinPrice,
+    MAX(p.MaxPrice) AS MaxPrice
+
+FROM ValidPrices p
+
+JOIN UniqueHotels u
+    ON p.HotelCode = u.HotelCode
+
+JOIN staging.HotelDetails h
+    ON TRY_CONVERT(BIGINT, h.hotelid) = u.HotelCode
+
+WHERE p.MinPrice &gt; 0
+    AND p.MaxPrice &gt;= p.MinPrice
+    AND NULLIF(TRIM(h.city), '') IS NOT NULL
+    AND NULLIF(TRIM(h.country), '') IS NOT NULL
+
+GROUP BY
+    u.HotelCode,
+    h.city,
+    h.country,
+    h.curr;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load FactHotelPrice\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[HotelCode]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[HotelCode]"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[HotelCode]"
+                      name="HotelCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[City]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[City]"
+                      length="200"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[City]"
+                      name="City"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[Country]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Country]"
+                      length="200"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[Country]"
+                      name="Country"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[CurrencyCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CurrencyCode]"
+                      length="20"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[CurrencyCode]"
+                      name="CurrencyCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[MinPrice]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MinPrice]"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[MinPrice]"
+                      name="MinPrice"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[MaxPrice]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MaxPrice]"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].Columns[MaxPrice]"
+                      name="MaxPrice"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[HotelCode]"
+                      dataType="i8"
+                      name="HotelCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[City]"
+                      dataType="wstr"
+                      length="200"
+                      name="City" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Country]"
+                      dataType="wstr"
+                      length="200"
+                      name="Country" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CurrencyCode]"
+                      dataType="wstr"
+                      length="20"
+                      name="CurrencyCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MinPrice]"
+                      dataType="numeric"
+                      name="MinPrice"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MaxPrice]"
+                      dataType="numeric"
+                      name="MaxPrice"
+                      precision="18"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[HotelCode]"
+                      dataType="i8"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[HotelCode]"
+                      name="HotelCode" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[City]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[City]"
+                      name="City" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Country]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Country]"
+                      name="Country" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CurrencyCode]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CurrencyCode]"
+                      name="CurrencyCode" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MinPrice]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MinPrice]"
+                      name="MinPrice"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MaxPrice]"
+                      dataType="numeric"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MaxPrice]"
+                      name="MaxPrice"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load FactHotelPrice.Paths[Lookup Match Output]"
+              endId="Package\Load FactHotelPrice\lookup destination.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactHotelPrice\lookup hotel.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactHotelPrice.Paths[Lookup Match Output1]"
+              endId="Package\Load FactHotelPrice\Lookup Currency.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactHotelPrice\lookup destination.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactHotelPrice.Paths[Lookup Match Output2]"
+              endId="Package\Load FactHotelPrice\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactHotelPrice\Lookup Currency.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactHotelPrice.Paths[OLE DB Source Output]"
+              endId="Package\Load FactHotelPrice\Conditional Split.Inputs[Conditional Split Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load FactHotelPrice\OLE DB Source.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Load FactHotelPrice.Paths[ValidPrices]"
+              endId="Package\Load FactHotelPrice\lookup hotel.Inputs[Lookup Input]"
+              name="ValidPrices"
+              startId="Package\Load FactHotelPrice\Conditional Split.Outputs[ValidPrices]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{1EE7F655-489D-4F57-B0B8-00469FF02664}"
+      DTS:From="Package\Load FactHotelPrice"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load FactFlightRoute" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{9BE5A7FD-8982-42D2-B5F1-EB8EEA6A2F43}"
+      DTS:From="Package\Load FactFlightRoute"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load BridgeRouteAirline" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="191.2,41.6"
+          Id="Package\Load BridgeRouteAirline"
+          TopLeft="450.714286673738,241.647058611717" />
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\Load FactFlightRoute"
+          TopLeft="308.571429228296,150.647058691482" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Load FactHotelPrice"
+          TopLeft="280.000000596047,34.4117646757188" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="365.600000596047,76.0117646757188">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="31.7714286322493,74.635294015763"
+              Start="0,0"
+              End="31.7714286322493,67.135294015763">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.3176470078815" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.3176470078815"
+                    Point2="0,37.3176470078815"
+                    Point3="4,37.3176470078815" />
+                  <mssgle:LineSegment
+                    End="27.7714286322493,37.3176470078815" />
+                  <mssgle:CubicBezierSegment
+                    Point1="27.7714286322493,37.3176470078815"
+                    Point2="31.7714286322493,37.3176470078815"
+                    Point3="31.7714286322493,41.3176470078815" />
+                  <mssgle:LineSegment
+                    End="31.7714286322493,67.135294015763" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="397.371429228296,192.247058691482">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="148.942857445442,49.3999999202348"
+              Start="0,0"
+              End="148.942857445442,41.8999999202348">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.6999999601174" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.6999999601174"
+                    Point2="0,24.6999999601174"
+                    Point3="4,24.6999999601174" />
+                  <mssgle:LineSegment
+                    End="144.942857445442,24.6999999601174" />
+                  <mssgle:CubicBezierSegment
+                    Point1="144.942857445442,24.6999999601174"
+                    Point2="148.942857445442,24.6999999601174"
+                    Point3="148.942857445442,28.6999999601174" />
+                  <mssgle:LineSegment
+                    End="148.942857445442,41.8999999202348" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load BridgeRouteAirline">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Load BridgeRouteAirline\OLE DB Source"
+          TopLeft="325.999995142222,152.999997720122" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load BridgeRouteAirline\OLE DB Destination"
+          TopLeft="425.999993652105,305.999995440245" />
+        <EdgeLayout
+          Id="Package\Load BridgeRouteAirline.Paths[OLE DB Source Output]"
+          TopLeft="400.799995142222,194.599997720122">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="110.399998509884,111.399997720122"
+              Start="0,0"
+              End="110.399998509884,103.899997720122">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.6999988600612" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,51.6999988600612"
+                    Point2="0,55.6999988600612"
+                    Point3="4,55.6999988600612" />
+                  <mssgle:LineSegment
+                    End="106.399998509884,55.6999988600612" />
+                  <mssgle:CubicBezierSegment
+                    Point1="106.399998509884,55.6999988600612"
+                    Point2="110.399998509884,55.6999988600612"
+                    Point3="110.399998509884,59.6999988600612" />
+                  <mssgle:LineSegment
+                    End="110.399998509884,103.899997720122" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load BridgeRouteAirline\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load BridgeRouteAirline\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load FactFlightRoute">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Load FactFlightRoute\OLE DB Source"
+          TopLeft="387.99999421835,67.9999989867211" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load FactFlightRoute\OLE DB Destination"
+          TopLeft="413.999993830919,211.999996840954" />
+        <EdgeLayout
+          Id="Package\Load FactFlightRoute.Paths[OLE DB Source Output]"
+          TopLeft="462.79999421835,109.599998986721">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="36.3999996125698,102.399997854233"
+              Start="0,0"
+              End="36.3999996125698,94.8999978542328">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.1999989271164" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,47.1999989271164"
+                    Point2="0,51.1999989271164"
+                    Point3="4,51.1999989271164" />
+                  <mssgle:LineSegment
+                    End="32.3999996125698,51.1999989271164" />
+                  <mssgle:CubicBezierSegment
+                    Point1="32.3999996125698,51.1999989271164"
+                    Point2="36.3999996125698,51.1999989271164"
+                    Point3="36.3999996125698,55.1999989271164" />
+                  <mssgle:LineSegment
+                    End="36.3999996125698,94.8999978542328" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactFlightRoute\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactFlightRoute\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load FactHotelPrice">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="157.6,41.6"
+          Id="Package\Load FactHotelPrice\Lookup Currency"
+          TopLeft="102.142857360292,450.705882206817" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load FactHotelPrice\OLE DB Destination"
+          TopLeft="393.571429409239,501.882352718639" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Load FactHotelPrice\lookup destination"
+          TopLeft="185.000000393816,324.282352718639" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Load FactHotelPrice\OLE DB Source"
+          TopLeft="329.285714986677,72.6470587598514" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\Load FactHotelPrice\Conditional Split"
+          TopLeft="416.428572315038,181.235293958787" />
+        <NodeLayout
+          Size="136,41.6"
+          Id="Package\Load FactHotelPrice\lookup hotel"
+          TopLeft="404.285715146333,272.999999760705" />
+        <EdgeLayout
+          Id="Package\Load FactHotelPrice.Paths[ValidPrices]"
+          TopLeft="493.628572315038,222.835293958787">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-21.3428571687059,50.1647058019176"
+              Start="0,0"
+              End="-21.3428571687059,42.6647058019176">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.0823529009588" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.0823529009588"
+                    Point2="0,25.0823529009588"
+                    Point3="-4,25.0823529009588" />
+                  <mssgle:LineSegment
+                    End="-17.3428571687059,25.0823529009588" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-17.3428571687059,25.0823529009588"
+                    Point2="-21.3428571687059,25.0823529009588"
+                    Point3="-21.3428571687059,29.0823529009588" />
+                  <mssgle:LineSegment
+                    End="-21.3428571687059,42.6647058019176" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-35.1271903031029,30.0823529009588,48.9115234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactHotelPrice.Paths[OLE DB Source Output]"
+          TopLeft="404.085714986677,114.247058759851">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="89.5428573283611,66.9882351989359"
+              Start="0,0"
+              End="89.5428573283611,59.4882351989359">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.4941175994679" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.4941175994679"
+                    Point2="0,33.4941175994679"
+                    Point3="4,33.4941175994679" />
+                  <mssgle:LineSegment
+                    End="85.5428573283611,33.4941175994679" />
+                  <mssgle:CubicBezierSegment
+                    Point1="85.5428573283611,33.4941175994679"
+                    Point2="89.5428573283611,33.4941175994679"
+                    Point3="89.5428573283611,37.4941175994679" />
+                  <mssgle:LineSegment
+                    End="89.5428573283611,59.4882351989359" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactHotelPrice.Paths[Lookup Match Output2]"
+          TopLeft="259.742857360292,471.505882206817">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="133.828572048946,51.1764705118217"
+              Start="0,0"
+              End="126.328572048946,51.1764705118217">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="62.9142860244731,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="62.9142860244731,0"
+                    Point2="66.9142860244731,0"
+                    Point3="66.9142860244731,4" />
+                  <mssgle:LineSegment
+                    End="66.9142860244731,47.1764705118217" />
+                  <mssgle:CubicBezierSegment
+                    Point1="66.9142860244731,47.1764705118217"
+                    Point2="66.9142860244731,51.1764705118217"
+                    Point3="70.9142860244731,51.1764705118217" />
+                  <mssgle:LineSegment
+                    End="126.328572048946,51.1764705118217" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="18.7228993057231,-17.609375,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactHotelPrice.Paths[Lookup Match Output1]"
+          TopLeft="267.400000393816,365.882352718639">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-86.4571430335239,84.8235294881783"
+              Start="0,0"
+              End="-86.4571430335239,77.3235294881783">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.4117647440891" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,38.4117647440891"
+                    Point2="0,42.4117647440891"
+                    Point3="-4,42.4117647440891" />
+                  <mssgle:LineSegment
+                    End="-82.4571430335239,42.4117647440891" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-82.4571430335239,42.4117647440891"
+                    Point2="-86.4571430335239,42.4117647440891"
+                    Point3="-86.4571430335239,46.4117647440891" />
+                  <mssgle:LineSegment
+                    End="-86.4571430335239,77.3235294881783" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.419958235512,47.4117647440891,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactHotelPrice.Paths[Lookup Match Output]"
+          TopLeft="404.285715146333,293.799999760705">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-54.4857147525161,51.2823529579338"
+              Start="0,0"
+              End="-46.9857147525161,51.2823529579338">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-23.2428573762581,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-23.2428573762581,0"
+                    Point2="-27.2428573762581,0"
+                    Point3="-27.2428573762581,4" />
+                  <mssgle:LineSegment
+                    End="-27.2428573762581,47.2823529579338" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-27.2428573762581,47.2823529579338"
+                    Point2="-27.2428573762581,51.2823529579338"
+                    Point3="-31.2428573762581,51.2823529579338" />
+                  <mssgle:LineSegment
+                    End="-46.9857147525161,51.2823529579338" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-75.4342440950081,-17.609375,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactHotelPrice\Lookup Currency">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactHotelPrice\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactHotelPrice\lookup destination">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactHotelPrice\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactHotelPrice\lookup hotel">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

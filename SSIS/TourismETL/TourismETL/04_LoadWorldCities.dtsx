@@ -1,0 +1,1271 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/26/2026 5:25:57 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PC_HAMZA"
+  DTS:CreatorName="PC_HAMZA\sayar"
+  DTS:DTSID="{E8A78AFC-18B9-49CC-945E-598467F4640A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="04_LoadWorldCities"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{4670DF24-C37A-45CC-90DD-0C899709634A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{825E7F37-CE3F-4F07-8C1B-1610FF7EDE21}"
+      DTS:ObjectName="PC_HAMZA.TourismDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=PC_HAMZA;Initial Catalog=TourismDW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-04_LoadWorldCities-{825E7F37-CE3F-4F07-8C1B-1610FF7EDE21}PC_HAMZA.TourismDW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[WorldCitiesCSV]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{8C20C7AE-81F2-4EAA-A12F-FF2A646136B4}"
+      DTS:ObjectName="WorldCitiesCSV">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\sayar\OneDrive\Bureau\TourismBI\worldcities.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="city"
+              DTS:DTSID="{F9F99277-998F-49A3-8FF2-C2D51957EE6A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="city_ascii"
+              DTS:DTSID="{52728B99-742A-4036-B4F9-45888CF272DB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="lat"
+              DTS:DTSID="{9748B2D0-05DA-4699-A480-411701BF4E7A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="lng"
+              DTS:DTSID="{156D968A-3327-4263-9A93-B2478A343762}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="country"
+              DTS:DTSID="{6F4EEDF8-58AF-4A0F-A897-3A2E75A2DAC1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="iso2"
+              DTS:DTSID="{06B48741-B6E0-4AEA-9A48-89AEB183CFE9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="iso3"
+              DTS:DTSID="{DAE3FC8A-541D-438F-9E04-4938EA848774}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="admin_name"
+              DTS:DTSID="{9F2C0D97-7DDA-4C53-8143-D1F0ADF2D330}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="capital"
+              DTS:DTSID="{DB18C555-B49A-4F42-B33E-F39EA493AD95}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="population"
+              DTS:DTSID="{E36CE053-865A-43B2-A89A-B952989D47C2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="id"
+              DTS:DTSID="{1A9F98D2-8761-4F83-8F13-B6250A761D11}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Import World Cities"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{6442C034-44FA-450F-8EE8-8734B70BC636}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Import World Cities"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Import World Cities\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input].Columns[city]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="city"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[city]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input].Columns[city_ascii]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="city_ascii"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[city_ascii]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input].Columns[lat]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="lat"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[lat]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input].Columns[lng]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="lng"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[lng]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input].Columns[country]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="country"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[country]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input].Columns[iso2]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="iso2"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[iso2]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input].Columns[iso3]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="iso3"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[iso3]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input].Columns[admin_name]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="admin_name"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[admin_name]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input].Columns[capital]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="capital"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[capital]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input].Columns[population]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="population"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[population]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input].Columns[id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="id"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[id]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of city]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of city]"
+                      name="Copy of city"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[city]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of city_ascii]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of city_ascii]"
+                      name="Copy of city_ascii"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[city_ascii]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of lat]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of lat]"
+                      name="Copy of lat"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[lat]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of lng]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of lng]"
+                      name="Copy of lng"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[lng]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of country]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of country]"
+                      name="Copy of country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[country]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iso2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iso2]"
+                      name="Copy of iso2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[iso2]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iso3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iso3]"
+                      name="Copy of iso3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[iso3]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of admin_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of admin_name]"
+                      name="Copy of admin_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[admin_name]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of capital]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of capital]"
+                      name="Copy of capital"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[capital]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of population]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of population]"
+                      name="Copy of population"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[population]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of id]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of id]"
+                      name="Copy of id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Import World Cities\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Import World Cities\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[WorldCitiesCSV]"
+                  connectionManagerRefId="Package.ConnectionManagers[WorldCitiesCSV]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[city]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[city]"
+                      length="200"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[city]"
+                      name="city"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[city_ascii]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[city_ascii]"
+                      length="200"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[city_ascii]"
+                      name="city_ascii"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[lat]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[lat]"
+                      length="50"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[lat]"
+                      name="lat"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[lng]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[lng]"
+                      length="50"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[lng]"
+                      name="lng"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[country]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[country]"
+                      length="200"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[country]"
+                      name="country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[iso2]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[iso2]"
+                      length="10"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[iso2]"
+                      name="iso2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[iso3]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[iso3]"
+                      length="10"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[iso3]"
+                      name="iso3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[admin_name]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[admin_name]"
+                      length="200"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[admin_name]"
+                      name="admin_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[capital]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[capital]"
+                      length="50"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[capital]"
+                      name="capital"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[population]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[population]"
+                      length="50"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[population]"
+                      name="population"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[id]"
+                      length="50"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].Columns[id]"
+                      name="id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[city]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[city_ascii]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="city_ascii" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[lat]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="lat" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[lng]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="lng" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[country]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[iso2]"
+                      codePage="65001"
+                      dataType="str"
+                      length="10"
+                      name="iso2" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[iso3]"
+                      codePage="65001"
+                      dataType="str"
+                      length="10"
+                      name="iso3" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[admin_name]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="admin_name" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[capital]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="capital" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[population]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="population" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="id" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Import World Cities\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[WorldCities]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Import World Cities\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[PC_HAMZA.TourismDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of city]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of city"
+                      externalMetadataColumnId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of city]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of city_ascii]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of city_ascii"
+                      externalMetadataColumnId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city_ascii]"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of city_ascii]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of lat]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of lat"
+                      externalMetadataColumnId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[lat]"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of lat]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of lng]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of lng"
+                      externalMetadataColumnId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[lng]"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of lng]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of country]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of country"
+                      externalMetadataColumnId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[country]"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of country]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of iso2]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Copy of iso2"
+                      externalMetadataColumnId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[iso2]"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iso2]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of iso3]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Copy of iso3"
+                      externalMetadataColumnId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[iso3]"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of iso3]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of admin_name]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Copy of admin_name"
+                      externalMetadataColumnId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[admin_name]"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of admin_name]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of capital]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of capital"
+                      externalMetadataColumnId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[capital]"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of capital]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of population]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of population"
+                      externalMetadataColumnId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[population]"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of population]" />
+                    <inputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of id]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Copy of id"
+                      externalMetadataColumnId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id]"
+                      lineageId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of id]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="200"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city_ascii]"
+                      dataType="wstr"
+                      length="200"
+                      name="city_ascii" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[lat]"
+                      dataType="wstr"
+                      length="50"
+                      name="lat" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[lng]"
+                      dataType="wstr"
+                      length="50"
+                      name="lng" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[country]"
+                      dataType="wstr"
+                      length="200"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[iso2]"
+                      dataType="wstr"
+                      length="10"
+                      name="iso2" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[iso3]"
+                      dataType="wstr"
+                      length="10"
+                      name="iso3" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[admin_name]"
+                      dataType="wstr"
+                      length="200"
+                      name="admin_name" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[capital]"
+                      dataType="wstr"
+                      length="50"
+                      name="capital" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[population]"
+                      dataType="wstr"
+                      length="50"
+                      name="population" />
+                    <externalMetadataColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id]"
+                      dataType="wstr"
+                      length="50"
+                      name="id" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Import World Cities\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Import World Cities\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Import World Cities\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Import World Cities\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Import World Cities.Paths[Data Conversion Output]"
+              endId="Package\Import World Cities\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Import World Cities\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Import World Cities.Paths[Flat File Source Output]"
+              endId="Package\Import World Cities\Data Conversion.Inputs[Data Conversion Input]"
+              name="Flat File Source Output"
+              startId="Package\Import World Cities\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\Import World Cities"
+          TopLeft="217.857143320904,80.2941175766779" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Import World Cities">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\Import World Cities\Flat File Source"
+          TopLeft="109.285714518355,49.705882309372" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Import World Cities\OLE DB Destination"
+          TopLeft="587.14285839273,209.529411581045" />
+        <NodeLayout
+          Size="155.2,41.6"
+          Id="Package\Import World Cities\Data Conversion"
+          TopLeft="300.000000638621,133.376470477637" />
+        <EdgeLayout
+          Id="Package\Import World Cities.Paths[Flat File Source Output]"
+          TopLeft="184.485714518355,91.305882309372">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="193.114286120266,42.0705881682647"
+              Start="0,0"
+              End="193.114286120266,34.5705881682647">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.0352940841324" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.0352940841324"
+                    Point2="0,21.0352940841324"
+                    Point3="4,21.0352940841324" />
+                  <mssgle:LineSegment
+                    End="189.114286120266,21.0352940841324" />
+                  <mssgle:CubicBezierSegment
+                    Point1="189.114286120266,21.0352940841324"
+                    Point2="193.114286120266,21.0352940841324"
+                    Point3="193.114286120266,25.0352940841324" />
+                  <mssgle:LineSegment
+                    End="193.114286120266,34.5705881682647" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Import World Cities.Paths[Data Conversion Output]"
+          TopLeft="377.600000638621,174.976470477637">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="294.742857754109,34.5529411034085"
+              Start="0,0"
+              End="294.742857754109,27.0529411034085">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.2764705517043" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.2764705517043"
+                    Point2="0,17.2764705517043"
+                    Point3="4,17.2764705517043" />
+                  <mssgle:LineSegment
+                    End="290.742857754109,17.2764705517043" />
+                  <mssgle:CubicBezierSegment
+                    Point1="290.742857754109,17.2764705517043"
+                    Point2="294.742857754109,17.2764705517043"
+                    Point3="294.742857754109,21.2764705517043" />
+                  <mssgle:LineSegment
+                    End="294.742857754109,27.0529411034085" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Import World Cities\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
